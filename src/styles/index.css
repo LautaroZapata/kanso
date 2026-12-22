@@ -1,0 +1,414 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "tailwindcss";
+
+:root,
+:root[data-theme="dark"] {
+  --surface: rgba(17, 18, 22, 0.96);
+  --surface-elevated: #181a20;
+  --surface-hover: #1f222a;
+  --surface-subtle: rgba(255, 255, 255, 0.032);
+  --surface-popover: #16181e;
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text-primary: #eceef2;
+  --text-secondary: #8f96a6;
+  --text-muted: #5c6373;
+  --accent: #818cf8;
+  --accent-soft: rgba(129, 140, 248, 0.14);
+  --accent-ring: rgba(129, 140, 248, 0.38);
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.13);
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.14);
+  --drawer-shadow: -10px 6px 28px rgba(0, 0, 0, 0.48), -1px 0 0 rgba(255, 255, 255, 0.06);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --card-focus-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
+  --card-edit-shadow: 0 10px 28px rgba(0, 0, 0, 0.46);
+  --card-drag-shadow: 0 14px 30px rgba(0, 0, 0, 0.52);
+  --card-field-bg: rgba(255, 255, 255, 0.045);
+  --card-divider: rgba(255, 255, 255, 0.09);
+  --card-indigo-bg: #2c3148;
+  --card-indigo-bg-hover: #343a54;
+  --card-indigo-border: rgba(165, 180, 252, 0.34);
+  --card-indigo-ring: rgba(165, 180, 252, 0.56);
+  --card-indigo-swatch: #a5b4fc;
+  --card-emerald-bg: #20352e;
+  --card-emerald-bg-hover: #264037;
+  --card-emerald-border: rgba(110, 231, 183, 0.32);
+  --card-emerald-ring: rgba(110, 231, 183, 0.54);
+  --card-emerald-swatch: #86efac;
+  --card-amber-bg: #372f20;
+  --card-amber-bg-hover: #423826;
+  --card-amber-border: rgba(252, 211, 77, 0.34);
+  --card-amber-ring: rgba(252, 211, 77, 0.56);
+  --card-amber-swatch: #fde68a;
+  --card-rose-bg: #3b252d;
+  --card-rose-bg-hover: #472d36;
+  --card-rose-border: rgba(253, 164, 175, 0.34);
+  --card-rose-ring: rgba(253, 164, 175, 0.56);
+  --card-rose-swatch: #fda4af;
+  --prio-low-bg: rgba(56, 189, 248, 0.12);
+  --prio-low-fg: #7dd3fc;
+  --prio-low-border: rgba(56, 189, 248, 0.24);
+  --prio-med-bg: rgba(251, 191, 36, 0.12);
+  --prio-med-fg: #fcd34d;
+  --prio-med-border: rgba(251, 191, 36, 0.24);
+  --prio-high-bg: rgba(251, 146, 60, 0.14);
+  --prio-high-fg: #fdba74;
+  --prio-high-border: rgba(251, 146, 60, 0.28);
+  --prio-urgent-bg: rgba(251, 113, 133, 0.15);
+  --prio-urgent-fg: #fda4af;
+  --prio-urgent-border: rgba(251, 113, 133, 0.34);
+  --due-overdue-bg: rgba(251, 113, 133, 0.15);
+  --due-overdue-fg: #fda4af;
+  --due-overdue-border: rgba(251, 113, 133, 0.38);
+  --due-soon-bg: rgba(251, 191, 36, 0.12);
+  --due-soon-fg: #fcd34d;
+  --due-soon-border: rgba(251, 191, 36, 0.28);
+  --alert-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --surface: rgba(250, 249, 247, 0.97);
+  --surface-elevated: #ffffff;
+  --surface-hover: #f3f2ee;
+  --surface-subtle: rgba(24, 24, 27, 0.03);
+  --surface-popover: #ffffff;
+  --border: rgba(24, 24, 27, 0.085);
+  --border-strong: rgba(24, 24, 27, 0.16);
+  --text-primary: #18181b;
+  --text-secondary: #62626d;
+  --text-muted: #9898a3;
+  --accent: #4f46e5;
+  --accent-soft: rgba(79, 70, 229, 0.1);
+  --accent-ring: rgba(79, 70, 229, 0.34);
+  --danger: #e11d48;
+  --danger-soft: rgba(225, 29, 72, 0.1);
+  --success: #047857;
+  --success-soft: rgba(16, 185, 129, 0.13);
+  --drawer-shadow: -10px 6px 28px rgba(15, 23, 42, 0.15), -1px 0 0 rgba(0, 0, 0, 0.05);
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --card-focus-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+  --card-edit-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+  --card-drag-shadow: 0 14px 28px rgba(15, 23, 42, 0.16);
+  --card-field-bg: rgba(255, 255, 255, 0.65);
+  --card-divider: rgba(24, 24, 27, 0.09);
+  --card-indigo-bg: #ecefff;
+  --card-indigo-bg-hover: #e2e7ff;
+  --card-indigo-border: rgba(99, 102, 241, 0.28);
+  --card-indigo-ring: rgba(99, 102, 241, 0.48);
+  --card-indigo-swatch: #c7d2fe;
+  --card-emerald-bg: #e7f6ee;
+  --card-emerald-bg-hover: #daf0e5;
+  --card-emerald-border: rgba(16, 185, 129, 0.28);
+  --card-emerald-ring: rgba(16, 185, 129, 0.48);
+  --card-emerald-swatch: #a7f3d0;
+  --card-amber-bg: #fef4df;
+  --card-amber-bg-hover: #fcecc9;
+  --card-amber-border: rgba(217, 119, 6, 0.3);
+  --card-amber-ring: rgba(217, 119, 6, 0.5);
+  --card-amber-swatch: #fde68a;
+  --card-rose-bg: #fcebf0;
+  --card-rose-bg-hover: #f8dfe6;
+  --card-rose-border: rgba(225, 29, 72, 0.28);
+  --card-rose-ring: rgba(225, 29, 72, 0.48);
+  --card-rose-swatch: #fecdd3;
+  --prio-low-bg: rgba(2, 132, 199, 0.09);
+  --prio-low-fg: #0369a1;
+  --prio-low-border: rgba(2, 132, 199, 0.22);
+  --prio-med-bg: rgba(217, 119, 6, 0.1);
+  --prio-med-fg: #b45309;
+  --prio-med-border: rgba(217, 119, 6, 0.24);
+  --prio-high-bg: rgba(234, 88, 12, 0.1);
+  --prio-high-fg: #c2410c;
+  --prio-high-border: rgba(234, 88, 12, 0.25);
+  --prio-urgent-bg: rgba(225, 29, 72, 0.1);
+  --prio-urgent-fg: #be123c;
+  --prio-urgent-border: rgba(225, 29, 72, 0.28);
+  --due-overdue-bg: rgba(225, 29, 72, 0.1);
+  --due-overdue-fg: #be123c;
+  --due-overdue-border: rgba(225, 29, 72, 0.3);
+  --due-soon-bg: rgba(217, 119, 6, 0.1);
+  --due-soon-fg: #b45309;
+  --due-soon-border: rgba(217, 119, 6, 0.26);
+  --alert-shadow: 0 10px 28px rgba(15, 23, 42, 0.2);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent !important;
+  font-family: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* Smooth GPU slide-over animation */
+.drawer-panel {
+  will-change: transform, opacity;
+  box-shadow: var(--drawer-shadow);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 170ms ease;
+}
+
+.drawer-panel[data-state="open"] {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.drawer-panel[data-state="closed"] {
+  transform: translateX(calc(100% + 20px));
+  opacity: 0;
+  transition:
+    transform 155ms cubic-bezier(0.4, 0, 1, 1),
+    opacity 130ms ease;
+}
+
+/* Discreet ultra-thin scrollbars */
+.kanso-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.kanso-scroll:hover {
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.kanso-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.kanso-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kanso-scroll::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+
+.kanso-scroll:hover::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+/* iOS-style wheel date/time picker */
+.wheel-picker {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.wheel-band {
+  background: var(--surface-hover);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.wheel-column {
+  position: relative;
+  overflow: hidden;
+  perspective: 520px;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 32%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 32%, #000 68%, transparent 100%);
+}
+
+.wheel-column:active {
+  cursor: grabbing;
+}
+
+.wheel-column:focus-visible {
+  -webkit-mask-image: none;
+  mask-image: none;
+  box-shadow: inset 0 0 0 1px var(--accent-ring);
+  border-radius: 8px;
+}
+
+.wheel-item {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 32px;
+  margin-top: -16px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.wheel-item-active {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.wheel-colon {
+  color: var(--text-primary);
+  margin-top: -2px;
+}
+
+/* Persistent deadline alert window */
+.alert-panel {
+  border-color: var(--due-overdue-border);
+  box-shadow: var(--alert-shadow);
+  animation: alert-enter 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.alert-pulse {
+  background: var(--due-overdue-fg);
+  animation: alert-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes alert-enter {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes alert-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert-panel,
+  .alert-pulse {
+    animation: none;
+  }
+}
+
+/* Pastel-washed note cards (adapts cleanly to dark & light themes) */
+.kanso-card {
+  --card-bg: var(--surface-elevated);
+  --card-bg-hover: var(--surface-hover);
+  --card-border-color: var(--border);
+  --card-border-hover: var(--border-strong);
+  --card-focus-color: var(--accent-ring);
+  --card-focus-border: var(--accent-ring);
+  --card-note-color: var(--text-secondary);
+  background-color: var(--card-bg);
+  border-color: var(--card-border-color);
+  box-shadow: var(--card-shadow);
+}
+
+.kanso-card[data-accent="indigo"] {
+  --card-bg: var(--card-indigo-bg);
+  --card-bg-hover: var(--card-indigo-bg-hover);
+  --card-border-color: var(--card-indigo-border);
+  --card-border-hover: var(--card-indigo-ring);
+  --card-focus-color: var(--card-indigo-ring);
+  --card-focus-border: var(--card-indigo-ring);
+  --card-note-color: color-mix(in srgb, var(--text-primary) 76%, transparent);
+  --text-secondary: color-mix(in srgb, var(--text-primary) 76%, transparent);
+  --text-muted: color-mix(in srgb, var(--text-primary) 56%, transparent);
+}
+
+.kanso-card[data-accent="emerald"] {
+  --card-bg: var(--card-emerald-bg);
+  --card-bg-hover: var(--card-emerald-bg-hover);
+  --card-border-color: var(--card-emerald-border);
+  --card-border-hover: var(--card-emerald-ring);
+  --card-focus-color: var(--card-emerald-ring);
+  --card-focus-border: var(--card-emerald-ring);
+  --card-note-color: color-mix(in srgb, var(--text-primary) 76%, transparent);
+  --text-secondary: color-mix(in srgb, var(--text-primary) 76%, transparent);
+  --text-muted: color-mix(in srgb, var(--text-primary) 56%, transparent);
+}
+
+.kanso-card[data-accent="amber"] {
+  --card-bg: var(--card-amber-bg);
+  --card-bg-hover: var(--card-amber-bg-hover);
+  --card-border-color: var(--card-amber-border);
+  --card-border-hover: var(--card-amber-ring);
+  --card-focus-color: var(--card-amber-ring);
+  --card-focus-border: var(--card-amber-ring);
+  --card-note-color: color-mix(in srgb, var(--text-primary) 76%, transparent);
+  --text-secondary: color-mix(in srgb, var(--text-primary) 76%, transparent);
+  --text-muted: color-mix(in srgb, var(--text-primary) 56%, transparent);
+}
+
+.kanso-card[data-accent="rose"] {
+  --card-bg: var(--card-rose-bg);
+  --card-bg-hover: var(--card-rose-bg-hover);
+  --card-border-color: var(--card-rose-border);
+  --card-border-hover: var(--card-rose-ring);
+  --card-focus-color: var(--card-rose-ring);
+  --card-focus-border: var(--card-rose-ring);
+  --card-note-color: color-mix(in srgb, var(--text-primary) 76%, transparent);
+  --text-secondary: color-mix(in srgb, var(--text-primary) 76%, transparent);
+  --text-muted: color-mix(in srgb, var(--text-primary) 56%, transparent);
+}
+
+.kanso-card-interactive:hover {
+  background-color: var(--card-bg-hover);
+  border-color: var(--card-border-hover);
+}
+
+.kanso-card[data-urgent="true"] {
+  border-color: var(--prio-urgent-border);
+}
+
+.kanso-card[data-focused="true"],
+.kanso-card[data-focused="true"]:hover {
+  background-color: var(--card-bg-hover);
+  border-color: var(--card-focus-border);
+  box-shadow: 0 0 0 1px var(--card-focus-color), var(--card-focus-shadow);
+}
+
+.kanso-card[data-editing="true"] {
+  background-color: var(--card-bg);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1.5px var(--accent-ring), inset 0 0 0 0.5px var(--accent), var(--card-edit-shadow);
+}
+
+.kanso-card-note {
+  color: var(--card-note-color);
+}
+
+.kanso-card-field {
+  background-color: var(--card-field-bg);
+  border: 1px solid var(--card-divider);
+}
+
+.kanso-card-field:focus {
+  border-color: var(--accent-ring);
+  outline: none;
+}
+
+.kanso-card-divider {
+  border-color: var(--card-divider);
+}
